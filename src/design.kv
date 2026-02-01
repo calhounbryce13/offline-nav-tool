@@ -1,0 +1,265 @@
+
+<mainscreen>:
+    parent_body:parent_body
+    home_title:home_title
+    menu_container:menu_container
+    menu_text:menu_text
+    new_entry_button:new_entry_button
+    get_directions_button:get_directions_button
+    footer_text:footer_text
+
+
+    BoxLayout:
+        id: parent_body
+        orientation: 'vertical'
+        padding: 20
+        size_hint: 1, 1
+        canvas.before:
+            Color:
+                rgba: 1, 1, 1, 1
+
+            Rectangle:
+                size: self.size
+                pos: self.pos
+
+
+        Label:
+            id: home_title
+            size_hint: 1, 1
+            text: "offline navigational system"
+            font_size: self.width / 16
+            color: 0, 0, 0, 1
+            bold: True
+
+
+            canvas.after:
+                Color:
+                    rgba: 1, 0, 0, 1
+                Line:
+                    rectangle: (*self.pos, *self.size)
+                    width: 1.5
+        BoxLayout:
+            id: menu_container
+            orientation: 'vertical'
+            padding: 20
+            spacing: 10
+            size_hint: 1, 1
+            canvas.before:
+                Color:
+                    rgba: .5, .5, .5, 1
+                Rectangle:
+                    size: self.size
+                    pos: self.pos
+
+            canvas.after:
+                Color:
+                    rgba: 1, 0, 0, 1
+                Line:
+                    rectangle: (*self.pos, *self.size)
+                    width: 1.5
+
+
+            Label:
+                id: menu_text
+                text: "menu/options"
+                font_size: self.width / 24
+                color: 0, 0, 0, 1
+                            
+                canvas.after:
+                    Color:
+                        rgba: 1, 0, 0, 1
+                    Line:
+                        rectangle: (*self.pos, *self.size)
+                        width: 1.5
+
+
+            Button:
+                id: new_entry_button
+                text: "Add a new location"
+                font_size: self.width / 24
+                on_press: root.to_add_location()
+
+                canvas.after:
+                    Color:
+                        rgba: 1, 0, 0, 1
+                    Line:
+                        rectangle: (*self.pos, *self.size)
+                        width: 1.5
+
+            Button:
+                id: get_directions_button
+                text: "Get Directions"
+                font_size: self.width / 24
+
+                canvas.after:
+                    Color:
+                        rgba: 1, 0, 0, 1
+                    Line:
+                        rectangle: (*self.pos, *self.size)
+                        width: 1.5
+                
+        Label:
+            id: footer_text
+            text: "copyright Bryce Calhoun"
+            font_size: self.width / 24
+            color: 0, 0, 0, 1
+
+
+            canvas.before:
+                Color:
+                    rgba: .5, .5, .5, 1
+
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+                        
+            canvas.after:
+                Color:
+                    rgba: 1, 0, 0, 1
+                Line:
+                    rectangle: (*self.pos, *self.size)
+                    width: 1.5
+
+
+
+<addLocationScreen>:
+    parent_body:parent_body
+    back_button:back_button
+    page_title:page_title
+
+
+    BoxLayout:
+        id: parent_body
+        orientation: 'vertical'
+        padding: 10
+        spacing: 20
+        canvas.before:
+            Color:
+                rgba: 1, 1, 1, 1
+            Rectangle:
+                size: self.size
+                pos: self.pos
+
+        canvas.after:
+            Color:
+                rgba: 1, 0, 0, 1
+            Line:
+                rectangle: (*self.pos, *self.size)
+                width: 1.5
+
+        Button:
+            id: back_button
+            text: "back"
+            font_size: self.width / 16
+            on_press: root.to_home()
+
+            canvas.after:
+                Color:
+                    rgba: 1, 0, 0, 1
+                Line:
+                    rectangle: (*self.pos, *self.size)
+                    width: 1.5
+
+
+        Label:
+            id: page_title
+            text: "Add a new location to your network"
+            font_size: self.width / 24
+            color: 0, 0, 0, 1
+
+            canvas.after:
+                Color:
+                    rgba: 1, 0, 0, 1
+                Line:
+                    rectangle: (*self.pos, *self.size)
+                    width: 1.5
+
+
+        BoxLayout:
+            orientation: 'vertical'
+            padding: 15
+            spacing: 10
+            size_hint_y: None
+            height: self.minimum_height
+
+            canvas.before:
+                Color:
+                    rgba: .5, .5, .5, 1
+
+                RoundedRectangle:
+                    size: self.size
+                    pos: self.pos
+                    radius: [20]
+
+            canvas.after:
+                Color:
+                    rgba: 1, 0, 0, 1
+                Line:
+                    rounded_rectangle: (*self.pos, *self.size, 20)
+                    width: 1.5
+
+            Label:
+                text_size: self.width, None
+                size: self.texture_size
+                text: "Enter a single location name in the field below, or both cross streets of the given intersection"
+                font_size: self.width / 24
+                color: 0, 0, 0, 1
+
+
+                canvas.after:
+                    Color:
+                        rgba: 1, 0, 0, 1
+                    Line:
+                        rectangle: (*self.pos, *self.size)
+                        width: 1.5
+
+
+
+
+
+            BoxLayout:
+                size_hint: None, None
+                size: 160, 90
+                padding: 10
+                spacing: 10
+
+                canvas.before:
+                    Color:
+                        rgba: .5, .5, .5, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [self.height / 2]
+
+                canvas.after:
+                    Color:
+                        rgba: 1, 0, 0, 1
+                    Line:
+                        rounded_rectangle: (*self.pos, *self.size, self.height / 2)
+                        width: 1.5
+
+                BoxLayout:
+                    orientation: 'horizontal'
+                    size_hint: 1, 1
+
+                    AnchorLayout:
+                        anchor_x: 'left'
+                        anchor_y: 'center'
+
+                        Widget:
+                            size_hint: None, None
+                            size: self.parent.height * 0.9, self.parent.height * 0.9
+
+                            canvas.before:
+                                Color:
+                                    rgba: 1, 0, 0, 1
+                                RoundedRectangle:
+                                    pos: self.pos
+                                    size: self.size
+                                    radius: [self.height / 2]
+
+                    Widget:
+                        size_hint: 1, 1              
+
+            TextInput:
+                multiline: False

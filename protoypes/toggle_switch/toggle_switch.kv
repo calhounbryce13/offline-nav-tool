@@ -1,0 +1,49 @@
+<mainscreen>:
+
+    AnchorLayout:
+        anchor_x: 'center'
+        anchor_y: 'center'
+
+        BoxLayout:
+            size_hint: None, None
+            size: 160, 90
+            padding: 10
+            spacing: 10
+
+            canvas.before:
+                Color:
+                    rgba: .5, .5, .5, 1
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [self.height / 2]
+
+            canvas.after:
+                Color:
+                    rgba: 1, 0, 0, 1
+                Line:
+                    rounded_rectangle: (*self.pos, *self.size, self.height / 2)
+                    width: 1.5
+
+            BoxLayout:
+                orientation: 'horizontal'
+                size_hint: 1, 1
+
+                AnchorLayout:
+                    anchor_x: 'left'
+                    anchor_y: 'center'
+
+                    Widget:
+                        size_hint: None, None
+                        size: self.parent.height * 0.9, self.parent.height * 0.9
+
+                        canvas.before:
+                            Color:
+                                rgba: 1, 0, 0, 1
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [self.height / 2]
+
+                Widget:
+                    size_hint: 1, 1
